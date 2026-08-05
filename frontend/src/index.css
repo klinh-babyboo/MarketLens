@@ -1,0 +1,373 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5rem;
+}
+
+:root {
+  color-scheme: light;
+  font-family:
+    "Manrope Variable", "Segoe UI Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --page: #f1f4f8;
+  --surface: #ffffff;
+  --surface-subtle: #f5f7fa;
+  --text-primary: #152033;
+  --text-muted: #617087;
+  --border: #d9e0e9;
+  --border-strong: #bdc8d6;
+
+  --primary: #1f64d8;
+  --primary-hover: #1854ba;
+  --primary-contrast: #ffffff;
+  --primary-soft: #e9f1fd;
+
+  --success: #10b981;
+  --success-soft: #ecfdf5;
+  --danger: #f43f5e;
+  --danger-soft: #fff1f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.app-sidebar-surface {
+  background: #101a2b;
+  border-right: 1px solid #1e2b40;
+}
+
+.data-panel {
+  box-shadow: 0 1px 2px rgba(19, 33, 54, 0.04);
+}
+
+.data-panel:hover {
+  border-color: var(--border-strong);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+  color: var(--text-primary);
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-contrast: #ffffff;
+    --primary-soft: #eef2ff;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  body {
+    margin: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #business-report,
+  #business-report * {
+    visibility: visible !important;
+  }
+
+  .report-screen-only {
+    display: none !important;
+  }
+
+  .report-page {
+    padding: 0 !important;
+  }
+
+  #business-report {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 9pt;
+  }
+
+  #business-report .text-xs {
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+  }
+
+  #business-report .text-sm {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+
+  #business-report header,
+  #business-report footer,
+  .report-print-break-avoid {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  #business-report h2,
+  #business-report h3,
+  #business-report h4,
+  #business-report figcaption {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  #business-report .report-priority-page,
+  #business-report .report-detail-page {
+    break-before: page;
+    break-inside: avoid-page;
+    page-break-before: always;
+    page-break-inside: avoid;
+  }
+
+  #business-report > header {
+    padding: 20px 24px !important;
+  }
+
+  #business-report > section,
+  #business-report .report-priority-page > section,
+  #business-report .report-detail-page > section {
+    padding: 16px 24px !important;
+  }
+
+  #business-report .report-detail-page > section {
+    padding: 10px 20px !important;
+  }
+
+  #business-report footer {
+    padding: 8px 24px !important;
+    font-size: 8pt !important;
+    line-height: 1.35 !important;
+  }
+
+  #business-report footer p {
+    line-height: 1.35 !important;
+  }
+
+  #business-report .report-print-break-avoid {
+    padding: 10px !important;
+  }
+
+  #business-report .report-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #business-report .report-print-two-column,
+  #business-report .report-print-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #business-report .report-detail-page .report-print-chart-grid {
+    margin-top: 10px !important;
+  }
+
+  #business-report .report-detail-page .report-chart-canvas {
+    height: 118px !important;
+    margin-top: 6px !important;
+    aspect-ratio: auto !important;
+  }
+
+  #business-report .report-detail-page figcaption p,
+  #business-report .report-analysis-section p {
+    font-size: 7.5pt !important;
+    line-height: 1.3 !important;
+  }
+
+  #business-report .report-analysis-section .report-print-break-avoid {
+    padding: 8px !important;
+  }
+
+  #business-report
+    .report-recommendations-grid[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #business-report .report-screen-evidence {
+    display: none !important;
+  }
+
+  #business-report .report-print-evidence {
+    display: block !important;
+    margin-top: 5px !important;
+  }
+
+  #business-report .report-evidence-content {
+    display: inline !important;
+    margin-top: 0 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.4 !important;
+  }
+
+  #business-report .report-evidence-heading {
+    display: inline !important;
+    margin-right: 4px !important;
+    font-size: 7.5pt !important;
+  }
+
+  #business-report .report-evidence-heading::after {
+    content: ":";
+  }
+
+  #business-report .report-evidence-content > div {
+    display: inline !important;
+    margin-top: 0 !important;
+  }
+
+  #business-report .report-evidence-chip {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #334155 !important;
+    font-size: 7.5pt !important;
+    font-weight: 600 !important;
+  }
+
+  #business-report .report-evidence-chip:not(:last-child)::after {
+    content: "; ";
+  }
+
+  #business-report .report-evidence-label {
+    display: inline !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+
+  #business-report .report-evidence-chip > span:last-child {
+    display: inline !important;
+    margin-left: 0.2em !important;
+    color: #475569 !important;
+  }
+
+  #business-report .report-recommendation-card h4,
+  #business-report .report-recommendation-body {
+    margin-top: 6px !important;
+  }
+
+  #business-report .report-recommendation-body > * + * {
+    margin-top: 5px !important;
+  }
+
+  #business-report .report-priority-page > section > div:first-child,
+  #business-report .report-analysis-section > div:first-child {
+    margin-bottom: 10px !important;
+  }
+
+  #business-report .report-chart-svg {
+    display: block;
+    overflow: visible;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #business-report a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+.pytest_cache
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+!**/.env.example
+frontend
+backend/tests
+docs
+sample_data
+supabase

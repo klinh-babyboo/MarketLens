@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+
+# Editors / OS
+.vscode/
+.DS_Store
+
+# Logs
+*.log
+
+# Local planning and internal documentation
+/docs/
+/AGENTS.md
